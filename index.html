@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fluxo</title>
+<meta name="description" content="Fluxo: controle de gastos e entradas com gráficos">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050505">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fluxo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Cormorant+Garamond:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo" id="logo">
+    <svg viewBox="0 0 44 30"><path d="M2 10 C10 -2 14 -2 22 10 S34 22 42 10"/><path d="M2 21 C10 9 14 9 22 21 S34 33 42 21"/></svg>
+    <h1>Fluxo<small>SEU DINHEIRO EM MOVIMENTO</small></h1>
+  </div>
+  <input type="month" id="mes" aria-label="Mês">
+</header>
+<div id="banner"></div>
+<main class="stage">
+<section class="pg" id="p0">
+  <div class="grid c3" style="align-items:start">
+    <div class="card hero" style="--i:0"><h2>Saldo do mês</h2><div class="big" id="saldo">R$ 0,00</div></div>
+    <div class="card" style="--i:1"><h2>Entradas</h2><div class="big" id="ent">R$ 0,00</div></div>
+    <div class="card clk rip" id="cs" style="--i:2" role="button" tabindex="0"><h2>Saídas</h2><div class="big red" id="sai">R$ 0,00</div><div class="pct" id="pct"><div><div class="pcb" id="pcb"></div></div></div></div>
+  </div>
+  <div class="grid" id="gwrap" hidden><div class="card" style="--i:3"><h2>Metas do mês</h2><div id="gl"></div></div></div>
+  <div class="grid"><div class="card" style="--i:4"><h2 id="lh">Lançamentos do mês</h2>
+    <div class="srch"><input id="q" type="search" placeholder="Buscar descrição ou categoria"><select id="fc" aria-label="Categoria"></select></div>
+    <div class="ls" id="ls"></div><div id="list" class="list"></div></div></div>
+</section>
+<section class="pg" id="p1" hidden>
+  <div class="grid c3">
+    <div class="card sph" style="--i:0"><h2>Orbe do saldo</h2><div id="orb"></div><div class="legend"><span>toque para encher de novo</span></div></div>
+    <div class="card sph" style="--i:1"><h2>Esfera de gastos</h2><div id="pie" style="width:100%;display:flex;justify-content:center"></div><div class="pinfo" id="pinfo"></div><div class="legend" id="legend"></div></div>
+    <div class="card" style="--i:2"><h2>Constelação de categorias</h2><div class="orbs" id="orbs"></div></div>
+  </div>
+</section>
+<section class="pg" id="p2" hidden>
+  <div class="grid"><div class="card" style="--i:0"><h2>Entradas × Saídas · período</h2>
+    <div class="rg"><label>Data início<input type="date" id="rs"></label><label>Data final<input type="date" id="re"></label><button type="button" class="rip" data-m="3">3 meses</button><button type="button" class="rip" data-m="6">6 meses</button><button type="button" class="rip" data-m="12">12 meses</button><button type="button" class="rip" data-m="0">Este ano</button></div>
+    <div id="bars" style="overflow-x:auto"></div>
+    <div class="legend"><span><i style="background:#fff"></i>Entradas</span><span><i style="background:#e10600"></i>Saídas</span></div>
+    <div class="tots" id="tots"></div></div></div>
+</section>
+<section class="pg" id="p3" hidden>
+  <div class="grid c2" style="align-items:start">
+    <div class="col">
+      <div class="card" style="--i:0"><h2>Metas por categoria · mensal</h2><p class="hint">Defina um limite de gasto. O app avisa ao chegar em 80% e ao estourar.</p><div id="gm"></div></div>
+      <div class="card" style="--i:1"><h2>Gastos fixos mensais</h2><p class="hint">Aluguel, assinaturas, salário… lançados sozinhos no dia escolhido de cada mês.</p><div id="fxl"></div><button class="go rip" id="fxadd" type="button" style="width:100%;margin-top:12px">+ Novo gasto fixo</button></div>
+    </div>
+    <div class="col">
+      <div class="card" style="--i:2"><h2>Segurança</h2><p class="hint" id="pins"></p><button class="rip" id="pinb" type="button"></button></div>
+      <div class="card" style="--i:3"><h2>Sincronização</h2><p class="hint" id="syst"></p>
+        <div id="sbox"><input id="su" placeholder="URL do Supabase (https://xxxx.supabase.co)" autocomplete="off"><input id="sk" placeholder="Chave pública (anon / publishable)" autocomplete="off"><input id="sc" placeholder="Código de sincronização (igual nos dois aparelhos)" autocomplete="off"><div class="acts"><button type="button" class="rip" id="sgen">Gerar código</button><button type="button" class="go rip" id="ssave">Salvar e sincronizar</button></div></div></div>
+      <div class="card" style="--i:4"><h2>Zona de risco</h2><button type="button" class="zero rip" id="bZero">⟲ Zerar tudo</button></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<nav id="nav"><i class="ind"></i>
+  <button class="rip on" data-p="0"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Início</button>
+  <button class="rip" data-p="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12c4 3 14 3 18 0M7 5c3 4 7 10 10 14"/></svg>Esferas</button>
+  <button class="rip" data-p="2"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Gráficos</button>
+  <button class="rip" data-p="3"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg>Mais</button>
+</nav>
+<button class="fab rip" id="fab" aria-label="Novo lançamento">+</button>
+<div class="ov" id="ovf"><div class="sheet">
+  <div class="sh"><h3 id="ft">Novo lançamento</h3><button type="button" id="xf">✕</button></div>
+  <form id="f">
+    <div class="seg full"><button type="button" class="out on rip" id="bOut">− Saída</button><button type="button" class="in rip" id="bIn">+ Entrada</button></div>
+    <input class="full" id="desc" placeholder="Descrição (ex: Mercado)" required maxlength="80">
+    <input id="valor" type="number" step="0.01" min="0.01" placeholder="Valor (R$)" required inputmode="decimal">
+    <input id="data" type="date" required>
+    <select id="cat" class="full"></select>
+    <button class="go full rip" type="submit">Salvar</button>
+    <button class="zero full rip" type="button" id="bDel" hidden style="margin:0">Excluir lançamento</button>
+  </form></div></div>
+<div class="ov" id="ovr"><div class="sheet">
+  <div class="sh"><h3>Novo gasto fixo</h3><button type="button" id="xr">✕</button></div>
+  <form id="fx">
+    <select id="fxt" class="full"><option value="out">Saída (despesa)</option><option value="in">Entrada (receita)</option></select>
+    <input class="full" id="fxd" placeholder="Descrição (ex: Aluguel)" required maxlength="80">
+    <input id="fxv" type="number" step="0.01" min="0.01" placeholder="Valor (R$)" required inputmode="decimal">
+    <input id="fxdia" type="number" min="1" max="31" placeholder="Dia do mês" required inputmode="numeric">
+    <select id="fxc" class="full"></select>
+    <button class="go full rip" type="submit">Criar gasto fixo</button>
+  </form></div></div>
+<div class="ov mid" id="md"><div class="sheet"><div class="sh"><h3>Zerar tudo?</h3></div><p id="mdt"></p><div class="acts"><button type="button" class="rip" id="mdN">Cancelar</button><button type="button" class="go rip" id="mdY">Sim, apagar tudo</button></div></div></div>
+<div class="lock" id="lock"><div class="lg">Fluxo</div><p id="lt" style="margin:0;color:#8d8d8d">Digite seu PIN</p><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="pad" id="pad"></div><button type="button" class="rip" id="lc" hidden>Cancelar</button></div>
+<div class="toast" id="toast"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
